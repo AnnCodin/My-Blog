@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Blog</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="nav-logo">My Blog</a>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#postsGrid">Posts</a></li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                openModal('createModal');
+                return false;
+              "
+              >Write</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Discover our latest news</h1>
+      <p>
+        Subscribe for compelling articles, videos and podcasts that you'll
+        enjoy.
+      </p>
+    </header>
+
+    <main class="container">
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search posts by title or category..."
+          oninput="filterPosts()"
+        />
+        <button class="btn" onclick="openModal('createModal')">
+          Create New Post
+        </button>
+      </div>
+
+      <div class="grid" id="postsGrid"></div>
+    </main>
+
+    <div class="modal" id="createModal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('createModal')">
+          &times;
+        </button>
+        <h2>Create New Post</h2>
+        <form id="postForm" onsubmit="handleCreatePost(event)">
+          <input type="text" id="postTitle" placeholder="Title" required />
+          <input
+            type="text"
+            id="postAuthor"
+            placeholder="Author Name"
+            required
+          />
+          <input
+            type="text"
+            id="postCategory"
+            placeholder="Category"
+            required
+          />
+          <input type="url" id="postImage" placeholder="Image URL (optional)" />
+          <textarea
+            id="postContent"
+            rows="6"
+            placeholder="Write your post content..."
+            required
+          ></textarea>
+          <button type="submit" class="btn">Publish Post</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="viewModal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('viewModal')">
+          &times;
+        </button>
+        <div id="viewContent"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <p>&copy; 2026 My Blog. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
